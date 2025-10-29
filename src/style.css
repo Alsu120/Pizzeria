@@ -1,0 +1,911 @@
+* {
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    box-sizing: border-box;
+    font-family: 'Muller';
+}
+
+:root {
+    --orange: #fd6432;
+    --yellow: #fda128;
+    --dark: #190a00;
+    --darker: #110701;
+    --gray: #888;
+    --white: #fff;
+    --light-bg: #210a01;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.flex { display: flex; }
+.column { flex-direction: column; }
+.row { flex-direction: row; }
+.space-between { justify-content: space-between; }
+.margin { margin-bottom: 20px }
+
+/* Header */
+header {
+    padding: 30px 0;
+    background: var(--dark);
+}
+
+main { background: var(--dark); }
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: bold;
+    font-family: 'MullerBold';
+    background: linear-gradient(to right, var(--yellow), var(--orange));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 80px;
+    font-size: 18px;
+}
+
+.nav-link {
+    color: var(--gray);
+    transition: color 0.3s;
+    cursor: pointer;
+}
+
+.nav-link.active,
+.nav-link:hover {
+    background: linear-gradient(to right, var(--yellow), var(--orange));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 26px;
+    align-items: center;
+}
+
+.btn {
+    background: linear-gradient(to right, var(--yellow), var(--orange));
+    color: var(--white);
+    border: none;
+    padding: 12px 60px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.cart-btn {
+    background: linear-gradient(to right, var(--yellow), var(--orange));
+    border-radius: 30px;
+    border: none;
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.cart-btn img {
+    width: 23px;
+    height: 23px;
+}
+
+/* Main Section */
+.main-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 0;
+}
+
+.main-content {
+    position: relative;
+}
+
+.vector1 {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.vector2 {
+    position: absolute;
+    right: 0;
+    bottom: -100px;
+}
+
+.main-title {
+    color: var(--white);
+    font-size: 70px;
+    font-family: 'MullerBold';
+    margin-bottom: 30px;
+}
+
+.main-title img {
+    vertical-align: middle;
+}
+
+.main-text {
+    color: var(--gray);
+    font-size: 20px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+strong {
+    color: white;
+}
+
+.video-section {
+    margin-bottom: 40px;
+}
+
+.video-title {
+    color: var(--gray);
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+/* Toggle */
+.toggle-wrapper {
+    display: flex;
+    background-color: var(--dark);
+    border: 2px solid var(--orange);
+    border-radius: 35px;
+    position: relative;
+    width: 360px;
+    height: 50px;
+}
+
+.toggle-radio {
+    display: none;
+}
+
+.toggle-label {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 19px;
+    z-index: 1;
+    background: linear-gradient(to left, var(--yellow), var(--orange));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.toggle-slider {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    height: calc(100% - 4px);
+    background: linear-gradient(to left, var(--yellow), var(--orange));
+    border-radius: 35px;
+    transition: all 0.3s ease;
+    z-index: 0;
+    width: calc(50% - 2px);
+}
+
+#option1:checked ~ .toggle-slider {
+    left: 2px;
+}
+
+#option1:checked ~ .toggle-label[for="option1"] {
+    -webkit-text-fill-color: var(--white);
+}
+
+#option2:checked ~ .toggle-slider {
+    left: calc(50% + 2px);
+}
+
+#option2:checked ~ .toggle-label[for="option2"] {
+    -webkit-text-fill-color: var(--white);
+}
+
+.main-images {
+    position: relative;
+}
+
+.mini-fries {
+    position: absolute;
+    top: 495px;
+    right: 335px;
+}
+
+.mini-pizza {
+    position: absolute;
+    bottom: 520px;
+    left: 310px;
+}
+
+/* Menu Section */
+.menu-section {
+    padding: 40px 0;
+}
+
+.section-title {
+    color: var(--white);
+    font-size: 70px;
+    font-family: 'MullerBold';
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.menu-filters {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 50px;
+}
+
+.filter-btn {
+    background: var(--light-bg);
+    color: var(--white);
+    border: none;
+    width: 220px;
+    height: 55px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 2px 30px rgba(253, 100, 50, 0.09);
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: linear-gradient(to right, var(--yellow), var(--orange));
+    color: var(--white);
+    font-weight: normal;
+}
+
+.pizza-card {
+    background: var(--light-bg);
+    border-radius: 20px;
+    padding: 30px;
+    color: var(--white);
+    transition: transform 0.3s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 280px;
+    margin-top: 70px;
+}
+
+.pizza-card img {
+    position: absolute;
+    bottom: 360px;
+    z-index: 1000;
+}
+
+.pizza-card:hover {
+    transform: translateY(-5px);
+}
+
+.pizza-name {
+    padding-top: 70px;
+    color: var(--white);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.pizza-description {
+    color: var(--gray);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.size-buttons {
+    display: flex;
+    gap: 50px;
+    margin-bottom: 20px;
+}
+
+.size-btn {
+    background: var(--light-bg);
+    color: var(--gray);
+    border: 1px solid var(--gray);
+    padding: 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.size-btn.active,
+.size-btn:hover {
+    background: linear-gradient(to right, var(--yellow), var(--orange));
+    color: var(--white);
+    border: none;
+}
+
+.ingredients-btn {
+    background: none;
+    color: var(--orange);
+    border: 1px solid var(--orange);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.ingredients-btn:hover {
+    background: var(--orange);
+    color: var(--white);
+}
+
+.price-section {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.price {
+    color: var(--white);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 25px;
+    padding: 5px;
+}
+
+.quantity-btn {
+    background: linear-gradient(to right, var(--yellow), var(--orange));
+    color: var(--white);
+    border: none;
+    padding: 12px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.quantity {
+    color: var(--white);
+    font-weight: bold;
+    min-width: 20px;
+    text-align: center;
+}
+
+.minus {
+    padding-left: 13px;
+    padding-right: 13px;
+}
+
+.order-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+}
+
+.MPP {
+    margin-bottom: 70px;
+}
+
+/* Events Section */
+.events-section {
+    margin-top: 70px;
+}
+
+.Events-text {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    justify-content: end;
+}
+
+.event-card {
+    padding: 30px;
+    color: var(--white);
+    width: 100%;
+    max-width: 385px;
+    height: 260px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: end;
+    position: relative;
+}
+
+.EggBacon {
+    position: absolute;
+    left: -130px;
+    bottom: -170px;
+    z-index: 1;
+}
+
+.Burrito {
+    position: absolute;
+    right: -130px;
+    bottom: -40px;
+}
+
+.Coffee {
+    position: absolute;
+    right: 230px;
+    top: 80px;
+}
+
+.special {
+    max-width: 590px;
+}
+
+.firstRow {
+    max-width: 370px;
+}
+
+.event-title {
+    color: var(--white);
+    font-size: 25px;
+    font-weight: lighter;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.event-btn {
+    background: linear-gradient(to right, var(--yellow), var(--orange));
+    color: var(--white);
+    border: none;
+    padding: 10px 80px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.HowWeCook {background-image: url('../public/Events/HowWeCook.png');}
+.OurBlog {background-image: url('../public/Events/OurBlog.png');}
+.TwoPizzaFor {background-image: url('../public/Events/TwoPizzaFor.png');}
+.Kitchen {background-image: url('../public/Events/Kitchen.png');}
+.FreeCoffee {background-image: url('../public/Events/FreeCoffee.png');}
+.OurInsta {background-image: url('../public/Events/OurInsta.png');}
+.WhereAreYou {background-image: url('../public/Events/WhereAreYou.png');}
+
+/* About Section */
+.about-section {
+    padding: 80px 0;
+}
+
+.about-content {
+    display: flex;
+    gap: 100px;
+}
+
+.about-title {
+    color: var(--white);
+    font-size: 70px;
+    font-family: 'MullerBold';
+    font-weight: bold;
+}
+
+.about-text {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 20px;
+    position: relative;
+}
+
+.vector3 {
+    position: absolute;
+    bottom: 280px;
+    right: -140px;
+}
+
+.about-imgs {
+    position: relative;
+}
+
+.pizza {
+    position: absolute;
+    right: -80px;
+    top: -90px;
+}
+
+.fries {
+    position: absolute;
+    left: -90px;
+    bottom: -20px;
+}
+
+/* Footer */
+footer {
+    background: var(--darker);
+    padding: 60px 0 30px;
+}
+
+.footer-logo {
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image: linear-gradient(to left, var(--orange), var(--yellow));
+}
+
+.footer-content {
+    display: flex;
+    gap: 80px;
+    margin-bottom: 50px;
+}
+
+.phone-number {
+    font-size: 20px;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image: linear-gradient(to left, var(--orange), var(--yellow));
+}
+
+.footer-links-grid {
+    display: flex;
+    gap: 110px;
+}
+
+.footer-column h4 {
+    color: var(--gray);
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-link {
+    color: gray;
+    display: block;
+    margin-bottom: 12px;
+    transition: color 0.3s;
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    color: var(--orange);
+}
+
+/* Fonts */
+@font-face {
+    font-family: 'Muller';
+    src: url(./fonts/Muller.ttf);
+}
+
+@font-face {
+    font-family: 'MullerBold';
+    src: url(./fonts/MullerBold.ttf);
+}
+
+/* Адаптивные стили */
+@media (max-width: 426px) {
+    /* Контейнер */
+    .container {
+        padding: 0 15px;
+        max-width: 100%;
+    }
+
+    /* Хедер */
+    header {
+        padding: 15px 0;
+    }
+
+    .logo {
+        font-size: 28px;
+    }
+
+    .nav-links, .btn {
+        display: none;
+    }
+
+    .nav-buttons {
+        gap: 10px;
+    }
+
+    .cart-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    /* Главная секция */
+    .main-section {
+        flex-direction: column-reverse;
+        padding: 20px 0;
+        text-align: center;
+    }
+
+    .main-title {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .main-title img {
+        width: 25px;
+        height: 25px;
+    }
+
+    .main-text {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .vector1, .vector2 {
+        display: none;
+    }
+
+    .video-section img {
+        width: 100%;
+    }
+
+    .toggle-wrapper {
+        width: 100%;
+        max-width: 280px;
+        margin: 0 auto;
+        height: 45px;
+    }
+
+    .toggle-label {
+        font-size: 16px;
+    }
+
+    .main-images {
+        margin-bottom: 20px;
+    }
+
+    .mini-fries, .mini-pizza {
+        display: none;
+    }
+
+    .main-image {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    /* Меню */
+    .menu-section {
+        padding: 20px 0;
+    }
+
+    .section-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+
+    .menu-filters {
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .filter-btn {
+        width: 120px;
+        height: 40px;
+        font-size: 14px;
+    }
+
+    .menu-section .flex.space-between {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .menu-section .pizza-card {
+        max-width: calc(50% - 10px);
+        min-width: 160px;
+        margin-top: 60px;
+        padding: 15px;
+    }
+
+    .menu-section .pizza-card img {
+        max-width: 120px;
+        bottom: 280px;
+    }
+
+    .pizza-name {
+        font-size: 16px;
+        padding-top: 40px;
+    }
+
+    .pizza-description {
+        font-size: 10px;
+    }
+
+    .size-buttons {
+        gap: 10px;
+    }
+
+    .size-btn {
+        padding: 5px 8px;
+        font-size: 10px;
+    }
+
+    .price {
+        font-size: 16px;
+    }
+
+    .ingredients-btn {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .order-btn {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    /* Популярные товары */
+
+    .popular-section .flex.space-between {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .popular-section .pizza-card {
+        max-width: calc(50% - 10px);
+        min-width: 160px;
+        margin-top: 60px;
+        padding: 15px;
+    }
+
+    .popular-section .pizza-card img {
+        max-width: 120px;
+        bottom: 280px;
+    }
+
+    /* События */
+    .events-section {
+        margin-top: 30px;
+    }
+
+    .flex.space-between.margin {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .event-card {
+        max-width: 100%;
+        height: 180px;
+    }
+
+    .Events-text {
+        align-items: center;
+        text-align: center;
+        order: -1;
+    }
+
+    .Events-text .section-title {
+        font-size: 32px;
+    }
+
+    .EggBacon, .Burrito, .Coffee {
+        display: none;
+    }
+
+    .event-title {
+        font-size: 18px;
+    }
+
+    .event-btn {
+        padding: 8px 30px;
+        font-size: 14px;
+    }
+
+    .special {
+        max-width: 100%;
+    }
+
+    .firstRow {
+        max-width: 100%;
+    }
+
+    /* О нас */
+    .about-section {
+        padding: 30px 0;
+    }
+
+    .about-content {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .about-title {
+        font-size: 32px;
+    }
+
+    .about-text {
+        font-size: 14px;
+    }
+
+    .vector3 {
+        display: none;
+    }
+
+    .pizza, .fries {
+        display: none;
+    }
+
+    .about-imgs img {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    /* Футер */
+    footer {
+        padding: 30px 0 15px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 25px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .footer-links-grid {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .footer-column h4 {
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    .footer-link {
+        font-size: 14px;
+    }
+
+    footer .flex.space-between {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .phone-number {
+        font-size: 16px;
+    }
+
+    /* Утилиты */
+    .flex.row {
+        flex-direction: column;
+    }
+
+    .margin {
+        margin-bottom: 15px;
+    }
+}
